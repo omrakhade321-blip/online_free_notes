@@ -1,0 +1,241 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Study Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome to Smart Study</h1>
+  <div class="menu">
+    <a href="notes.html">📘 Notes</a>
+    <a href="videos.html">🎥 Video Lectures</a>
+    <a href="testseries.html">📝 Test Series</a>
+    <a href="live.html">📡 Live Classes</a>
+    <a href="chat.html">💬 Chatbox</a>
+    <a href="help.html">❓ Help</a>
+  </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Study Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f67002, #65bbf5);
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 20px;
+    }
+
+    .menu a {
+      display: block;
+      margin: 8px auto;
+      padding: 8px 12px;
+      width: 250px;
+      background: #ffffff22;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .menu a:hover {
+      background: #4CAF50;
+    }
+
+    .section {
+      display: none;
+      background: #ffffff22;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      width: 85%;
+      text-align: left;
+    }
+
+    iframe {
+      border-radius: 10px;
+      margin: 10px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin: 8px 0;
+    }
+
+    .pdf-viewer {
+      width: 100%;
+      height: 500px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 12px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #388E3C;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Smart Study</h1>
+
+  <div class="menu">
+    <a onclick="showSection('notes')">📘 Notes</a>
+    <a onclick="showSection('videos')">🎥 Video Lectures</a>
+    <a onclick="showSection('test')">📝 Test Series</a>
+    <a onclick="showSection('live')">📡 Live Classes</a>
+    <a onclick="showSection('chat')">💬 Chatbox</a>
+    <a onclick="showSection('help')">❓ Help</a>
+  </div>
+
+  <!-- NOTES SECTION -->
+  <div id="notes" class="section">
+    <h2>📘 Notes</h2>
+    <p>Click a subject to open notes:</p>
+    <button onclick="openPDF('notes/maths.pdf')">Mathematics Notes</button>
+    <button onclick="openPDF('notes/physics.pdf')">Physics Notes</button>
+    <button onclick="openPDF('notes/chemistry.pdf')">Chemistry Notes</button>
+    <button onclick="openPDF('notes/computer.pdf')">Computer Notes</button>
+    <iframe id="pdfFrame" class="pdf-viewer"></iframe>
+  </div>
+
+  <!-- VIDEO LECTURES -->
+  <div id="videos" class="section">
+    <h2>🎥 Video Lectures</h2>
+    <p>Watch topic-wise lectures:</p>
+    <iframe width="300" height="180" src="https://youtu.be/Bnk8Y8VkCs0?si=d2mEBeLUYODmR_rC" allowfullscreen></iframe>
+    <iframe width="300" height="180" src="https://youtu.be/Xy67j-KZytY?si=RcIPqtl6aW0aER9U" allowfullscreen></iframe>
+    <iframe width="300" height="180" src="https://youtu.be/bRAbfS660-U?si=VBsrWfwMRM1tqSaY" allowfullscreen></iframe>
+    <iframe width="300" height="180" src="https://youtu.be/NlLM3sVF8wY?si=nPeFDOb1cvzx0fZr" allowfullscreen></iframe>
+  </div>
+
+  <!-- TEST SERIES -->
+  <div id="test" class="section">
+    <h2>📝 Test Series</h2>
+    <form id="quizForm">
+      <p>1. 2 + 2 = ?</p>
+      <input type="radio" name="q1">3
+      <input type="radio" name="q1">4 
+      <input type="radio" name="q1">5
+
+      <p>2. Capital of India?</p>
+      <input type="radio" name="q2">Mumbai
+      <input type="radio" name="q2">Delhi 
+      <input type="radio" name="q2">Chennai
+
+      <p>3. Largest planet?</p>
+      <input type="radio" name="q3">Earth
+      <input type="radio" name="q3">Jupiter 
+      <input type="radio" name="q3">Mars
+
+      <p>4. 10 × 10 = ?</p>
+      <input type="radio" name="q4">100 
+      <input type="radio" name="q4">110
+      <input type="radio" name="q4">1000
+
+      <p>5. H₂O is chemical name of?</p>
+      <input type="radio" name="q5">Oxygen
+      <input type="radio" name="q5">Water 
+      <input type="radio" name="q5">Hydrogen
+
+      <p>6. Speed unit?</p>
+      <input type="radio" name="q6">m/s 
+      <input type="radio" name="q6">kg
+      <input type="radio" name="q6">cm
+
+      <p>7. Light travels fastest in?</p>
+      <input type="radio" name="q7">Air
+      <input type="radio" name="q7">Vacuum 
+      <input type="radio" name="q7">Water
+
+      <p>8. Sun is a?</p>
+      <input type="radio" name="q8">Planet
+      <input type="radio" name="q8">Star 
+      <input type="radio" name="q8">Satellite
+
+      <p>9. HTML stands for?</p>
+      <input type="radio" name="q9">Hyper Text Markup Language 
+      <input type="radio" name="q9">High Text Machine Learning
+      <input type="radio" name="q9">Hyperlink Machine Language
+
+      <p>10. CPU means?</p>
+      <input type="radio" name="q10">Central Processing Unit 
+      <input type="radio" name="q10">Computer Process Unit
+      <input type="radio" name="q10">Control Power Unit
+
+      <br><br>
+      <button type="button" onclick="alert('✅ Test Submitted Successfully!')">Submit Test</button>
+    </form>
+  </div>
+
+  <!-- LIVE CLASSES -->
+  <div id="live" class="section">
+    <h2>📡 Live Classes</h2>
+    <p>Maths - Monday 10 AM <a href="#">Join Live</a></p>
+    <p>Physics - Tuesday 2 PM <a href="#">Join Live</a></p>
+  </div>
+
+  <!-- CHATBOX -->
+  <div id="chat" class="section">
+    <h2>💬 Chatbox</h2>
+    <div id="messages" style="background:#00000044; padding:10px; height:150px; overflow-y:auto;"></div>
+    <input type="text" id="msg" placeholder="Type your message">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+
+  <!-- HELP -->
+  <div id="help" class="section">
+    <h2>❓ Help</h2>
+    <p>📞 Contact: +91 7834262697</p>
+    <p>📧 Email: omrakhade321@gmail.com</p>
+  </div>
+
+  <script>
+    function showSection(id) {
+      let sections = document.getElementsByClassName('section');
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].style.display = "none";
+      }
+      document.getElementById(id).style.display = "block";
+    }
+
+    function openPDF(path) {
+      document.getElementById("pdfFrame").src = path;
+    }
+
+    function sendMsg() {
+      let box = document.getElementById("messages");
+      let msg = document.getElementById("msg").value;
+      if (msg.trim() !== "") {
+        box.innerHTML += "<p>👤 You: " + msg + "</p>";
+        document.getElementById("msg").value = "";
+      }
+    }
+  </script>
+</body>
+</html> 

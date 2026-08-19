@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbox - Smart Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>💬 Chatbox</h1>
+  <div class="chat-box">
+    <div id="messages"></div>
+    <input type="text" id="msg" placeholder="Type your message">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+  <a href="dashboard.html" class="back">⬅ Back to Dashboard</a>
+
+  <script>
+    function sendMsg() {
+      let box = document.getElementById("messages");
+      let msg = document.getElementById("msg").value;
+      if(msg.trim() !== ""){
+        box.innerHTML += "<p>👤 You: " + msg + "</p>";
+        document.getElementById("msg").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
